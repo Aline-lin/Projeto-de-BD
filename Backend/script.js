@@ -3,15 +3,15 @@ const URL_API = "http://localhost:3000/usuarios";
 
 
 async function cadastrarUsuario() {
-    const nome = document.getElementById("PLACEHOLDER_ID_INPUT_NOME").value;   // <-- PLACEHOLDER
-    const email = document.getElementById("PLACEHOLDER_ID_INPUT_EMAIL").value; // <-- PLACEHOLDER
-    const idade = document.getElementById("PLACEHOLDER_ID_INPUT_IDADE").value; // <-- PLACEHOLDER
+    const nome = document.getElementById("nome").value;   // <-- PLACEHOLDER
+    const email = document.getElementById("email").value; // <-- PLACEHOLDER
+    const senha = document.getElementById("senha").value; // <-- PLACEHOLDER
 
     
     const novoUsuario = {
-        PLACEHOLDER_COLUNA_NOME: nome,   // <-- PLACEHOLDER (ex: nome_usuario)
-        PLACEHOLDER_COLUNA_EMAIL: email, // <-- PLACEHOLDER (ex: email_usuario)
-        PLACEHOLDER_COLUNA_IDADE: idade  // <-- PLACEHOLDER (ex: idade)
+        usu_nome: nome,   // <-- PLACEHOLDER (ex: nome_usuario)
+        email: email, // <-- PLACEHOLDER (ex: email_usuario)
+        senha: senha  // <-- PLACEHOLDER (ex: idade)
     };
 
     try {
@@ -34,28 +34,30 @@ async function cadastrarUsuario() {
     }
 }
 
-async function listarUsuarios() {
+async function listarMusica() {
     try {
         const resposta = await fetch(URL_API, {
             method: "GET"
         });
 
-        const listaDeUsuarios = await resposta.json();
+        const listaDeMusicas = await resposta.json();
 
         
         const tabela = document.getElementById("PLACEHOLDER_ID_LISTA_USUARIOS"); // <-- PLACEHOLDER
         tabela.innerHTML = ""; 
 
         
-        listaDeUsuarios.forEach(usuario => {
+        listaDeMusica.forEach(usuario => {
             tabela.innerHTML += `
                 <tr>
-                    <td>${usuario.PLACEHOLDER_COLUNA_ID}</td>    <!-- PLACEHOLDER (ex: id) -->
-                    <td>${usuario.PLACEHOLDER_COLUNA_NOME}</td>  <!-- PLACEHOLDER -->
-                    <td>${usuario.PLACEHOLDER_COLUNA_EMAIL}</td> <!-- PLACEHOLDER -->
-                    <td>${usuario.PLACEHOLDER_COLUNA_IDADE}</td> <!-- PLACEHOLDER -->
+                    <td>${usuario.for_id}</td>   
+                    <td>${usuario.for_nome}</td>  
+                    <td>${usuario.artista}</td> 
+                    <td>${usuario.datalanc}</td> 
+                    <td>${usuario.duracao}</td>
+                    <td>${usuario.genero}</td> 
                     <td>
-                        <button onclick="deletarUsuario(${usuario.PLACEHOLDER_COLUNA_ID})">Excluir</button>
+                        <button onclick="deletarUsuario(${usuario.usu_id})">Excluir</button>
                     </td>
                 </tr>
             `;
@@ -68,14 +70,14 @@ async function listarUsuarios() {
 
 
 async function atualizarUsuario(idUsuario) {
-    const novoNome = document.getElementById("PLACEHOLDER_ID_INPUT_NOME").value;   // <-- PLACEHOLDER
-    const novoEmail = document.getElementById("PLACEHOLDER_ID_INPUT_EMAIL").value; // <-- PLACEHOLDER
-    const novaIdade = document.getElementById("PLACEHOLDER_ID_INPUT_IDADE").value; // <-- PLACEHOLDER
+    const novoNome = document.getElementById("nome").value;   
+    const novoEmail = document.getElementById("email").value; 
+    const novaSenha = document.getElementById("senha").value;
 
     const dadosAtualizados = {
-        PLACEHOLDER_COLUNA_NOME: novoNome,   // <-- PLACEHOLDER
-        PLACEHOLDER_COLUNA_EMAIL: novoEmail, // <-- PLACEHOLDER
-        PLACEHOLDER_COLUNA_IDADE: novaIdade  // <-- PLACEHOLDER
+        usu_nome: novoNome,  
+        email: novoEmail, 
+        senha: novaSenha  
     };
 
     try {
