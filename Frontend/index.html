@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ianuaria</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; text-align: center; }
+    .pagina { background: white; width: 400px; margin: 40px auto; padding: 20px; border-radius: 8px; }
+    input, select { display: block; width: 90%; margin: 8px auto; padding: 8px; }
+    button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 6px; }
+  </style>
+</head>
+<body>
+
+  <h1>Ianuaria</h1>
+  <div id="login" class="pagina">
+    <h2>Login / Cadastro</h2>
+    <input type="text" id="nome" placeholder="Nome (só para cadastro)">
+    <input type="email" id="email" placeholder="E-mail">
+    <input type="password" id="senha" placeholder="Senha">
+    <button onclick="entrar()">Entrar</button>
+    <button onclick="cadastrarUsuario()">Cadastrar</button>
+  </div>
+
+ 
+  <div id="biblioteca" class="pagina" style="display:none; width:700px;">
+    <h2>Biblioteca</h2>
+    <button onclick="mostrarPagina('cadastro')">Cadastrar música</button>
+    <button onclick="sair()">Sair</button>
+    <table>
+      <thead>
+        <tr><th>Música</th><th>Artista</th><th>Álbum</th><th>Gênero</th><th>Duração</th><th></th></tr>
+      </thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </div>
+
+  <div id="cadastro" class="pagina" style="display:none;">
+    <h2>Cadastrar música</h2>
+    <input type="text" id="nomeMusica" placeholder="Nome da música">
+    <input type="text" id="artista" placeholder="Artista">
+    <input type="text" id="album" placeholder="Álbum">
+    <input type="text" id="minutagem" placeholder="Duração (ex: 3:45)">
+    <select id="genero">
+      <option>Pop</option>
+      <option>Rock</option>
+      <option>Rap</option>
+      <option>Sertanejo</option>
+      <option>Funk</option>
+      <option>Trap</option>
+      <option>Kpop</option>
+      <option>Hip-Hop</option>
+      <option>Eletrônica</option>
+      <option>Outro</option>
+    </select>
+    <button onclick="salvarMusica()">Salvar</button>
+    <button onclick="mostrarPagina('biblioteca')">Voltar</button>
+  </div>
+
+  <script>
+    // Pega os dados salvos no navegador (ou começa com lista vazia)
+    var usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    var musicas = JSON.parse(localStorage.getItem("musicas")) || [];
+
+    // Mostra uma página e esconde as outras
+    function mostrarPagina(pagina) {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("biblioteca").style.display = "none";
+      document.getElementById("cadastro").style.display = "none";
+      document.getElementById(pagina).style.display = "block";
+
+      if (pagina == "biblioteca") {
+        listarMusicas();
+      }
+    }
+
+    // Cadastra um usuário novo
+    function cadastrarUsuario() {
+      var nome = document.getElementById("nome").value;
+      var email = document.getElementById("email").value;
+      var senha = document.getElementById("senha").value;
+
+      if (nome == "" || email == "" || senha == "") {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      // Verifica se o e-mail já existe
+      for (var i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].email == email) {
+          alert("Esse e-mail já está cadastrado!");
+          return;
+        }
+      }
+
+      usuarios.push({ nome: nome, email: email, senha: senha });
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      alert("Cadastro feito! Agora é só entrar.");
+    }
+
+    // Faz o login
+    function entrar() {
+      var email = document.getElementById("email").value;
+      var senha = document.getElementById("senha").value;
+
+      for (var i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].email == email && usuarios[i].senha == senha) {
+          mostrarPagina("biblioteca");
+          return;
+        }
+      }
+      alert("E-mail ou senha incorretos!");
+    }
+
+    // Volta para o login
+    function sair() {
+      mostrarPagina("login");
+    }
+
+    // Salva uma música nova
+    function salvarMusica() {
+      var nome = document.getElementById("nomeMusica").value;
+      var artista = document.getElementById("artista").value;
+      var album = document.getElementById("album").value;
+      var minutagem = document.getElementById("minutagem").value;
+      var genero = document.getElementById("genero").value;
+
+      if (nome == "" || artista == "" || minutagem == "") {
+        alert("Preencha pelo menos nome, artista e duração!");
+        return;
+      }
+
+      musicas.push({ nome: nome, artista: artista, album: album, minutagem: minutagem, genero: genero });
+      localStorage.setItem("musicas", JSON.stringify(musicas));
+
+      // Limpa os campos
+      document.getElementById("nomeMusica").value = "";
+      document.getElementById("artista").value = "";
+      document.getElementById("album").value = "";
+      document.getElementById("minutagem").value = "";
+
+      alert("Música salva!");
+      mostrarPagina("biblioteca");
+    }
+
+    // Mostra as músicas na tabela
+    function listarMusicas() {
+      var tabela = document.getElementById("lista");
+      tabela.innerHTML = "";
+
+      for (var i = 0; i < musicas.length; i++) {
+        tabela.innerHTML += "<tr>" +
+          "<td>" + musicas[i].nome + "</td>" +
+          "<td>" + musicas[i].artista + "</td>" +
+          "<td>" + musicas[i].album + "</td>" +
+          "<td>" + musicas[i].genero + "</td>" +
+          "<td>" + musicas[i].minutagem + "</td>" +
+          "<td><button onclick='excluirMusica(" + i + ")'>X</button></td>" +
+          "</tr>";
+      }
+    }
+
+    // Remove uma música da lista
+    function excluirMusica(posicao) {
+      musicas.splice(posicao, 1);
+      localStorage.setItem("musicas", JSON.stringify(musicas));
+      listarMusicas();
+    }
+  </script>
+
+</body>
+</html>
