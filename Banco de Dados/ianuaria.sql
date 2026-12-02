@@ -13,5 +13,6 @@ for_id int primary key auto_increment not null,
 for_nome varchar(40) not null,
 artista varchar(60) not null,
 datalanc date not null,
-duracao decimal(4,2) not null
+duracao decimal(4,2) not null,
+genero varchar(15) not null
 );
