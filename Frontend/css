@@ -1,0 +1,93 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--escuro);
+  color: var(--branco);
+  text-align: center;
+}
+
+h1 {
+  color: var(--amarelo);
+}
+
+h2 {
+  color: var(--laranja);
+}
+
+.pagina {
+  background-color: var(--roxo);
+  width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#biblioteca {
+  width: 700px;
+  display: none;
+}
+
+#cadastro {
+  display: none;
+}
+
+input,
+select {
+  display: block;
+  width: 90%;
+  margin: 8px auto;
+  padding: 8px;
+  border: 2px solid var(--roxo);
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--amarelo);
+}
+
+button {
+  padding: 8px 16px;
+  margin: 5px;
+  background-color: var(--laranja);
+  color: var(--escuro);
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--amarelo);
+}
+
+/* Botão de excluir (o X da tabela) */
+td button {
+  background-color: var(--rosa);
+  margin: 0;
+}
+
+td button:hover {
+  background-color: var(--branco);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th {
+  background-color: var(--laranja);
+  color: var(--escuro);
+}
+
+th,
+td {
+  border: 1px solid var(--escuro);
+  padding: 6px;
+}
+
+tr:nth-child(even) td {
+  background-color: var(--escuro);
+}
